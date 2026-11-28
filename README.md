@@ -17,8 +17,8 @@ Agents ● 2 ────────────────
 - **Model** comes from the session's `modelSelection` projection, which folds `request/header`
   events. A child that inherits the parent route still shows the route it really used — so this
   is the same truth as the provider log, not a declared intent.
-- Depth `+1`, `+2` marks subagents; depth 0 is a top-level session, named after its workspace folder
-  (or its subagent label when the session is a child).
+- Depth `+1`, `+2` marks subagents in the accent's business hue; depth 0 is a top-level agent in the
+  brand hue, named after its workspace folder (or its subagent label when the session is a child).
 
 ## Install
 

@@ -36,7 +36,7 @@ window.__ModuleLoader__.load({
 			'.agr-head{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--dsw-alias-label-primary);font-weight:600}',
 			'.agr-row{display:flex;align-items:center;gap:8px;white-space:nowrap;max-width:360px}',
 			'.agr-label{overflow:hidden;text-overflow:ellipsis;max-width:150px}',
-			'.agr-depth{opacity:.6;font-size:11px}',
+			'.agr-depth{font-size:11px;font-weight:600}',
 			'.agr-model{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-primary)}',
 			'.agr-muted{opacity:.7}',
 			'.agr-error{color:var(--dsw-alias-state-error-primary)}',
@@ -46,24 +46,29 @@ window.__ModuleLoader__.load({
 			return h('style', null, CSS)
 		}
 
+		// Agents and subagents differ by hue: brand for the top-level agent, business for delegated children.
+		const TONE = {
+			agent: 'var(--dsw-alias-brand-primary)',
+			subagent: 'var(--dsw-alias-state-business-primary)',
+		}
+
 		function Dot(props) {
-			return h('span', {
-				className: 'agr-dot',
-				style: { background: props.running ? 'var(--dsw-alias-brand-primary)' : 'var(--dsw-alias-border-l2)' },
-			})
+			return h('span', { className: 'agr-dot', style: { background: props.tone } })
 		}
 
 		function Row(props) {
 			const { agent } = props
 			const name = agent.label || agent.id.slice(0, 8)
-			const depth = agent.depth > 0 ? '+' + agent.depth : props.mainLabel
+			const isSubagent = agent.depth > 0
+			const tone = isSubagent ? TONE.subagent : TONE.agent
+			const depth = isSubagent ? '+' + agent.depth : props.mainLabel
 			const route = agent.model || '\u2014'
 			const title = [agent.provider, agent.model, agent.effort].filter(Boolean).join(' / ') || agent.id
 			return h(
 				'div',
 				{ className: 'agr-row', title },
-				h(Dot, { running: agent.running }),
-				h('span', { className: 'agr-depth' }, depth),
+				h(Dot, { tone }),
+				h('span', { className: 'agr-depth', style: { color: tone } }, depth),
 				h('span', { className: 'agr-label' }, name),
 				h('span', { className: 'agr-model' }, route),
 			)
@@ -107,7 +112,7 @@ window.__ModuleLoader__.load({
 					'span',
 					{ className: 'agr-pill' },
 					h('span', { className: 'agr-brand' }, t('title')),
-					h(Dot, { running: active > 0 }),
+					h(Dot, { tone: active > 0 ? TONE.agent : 'var(--dsw-alias-border-l2)' }),
 					h('span', { className: 'agr-count' }, detail),
 				),
 				h(
