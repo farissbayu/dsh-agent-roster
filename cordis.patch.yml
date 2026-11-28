@@ -1,0 +1,5 @@
+# Composed by dsh when this package is listed in a profile's dsh.profile.bundles.
+- insert:
+    - id: agent-roster
+      name: dsh-agent-roster
+      config: {}

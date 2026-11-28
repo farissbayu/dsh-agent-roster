@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Agent Roster",
+    "description": "Shows every live session and subagent, whether it is running, and the model it actually requested with."
+  }
+}
