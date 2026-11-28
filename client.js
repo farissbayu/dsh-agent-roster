@@ -10,14 +10,14 @@ window.__ModuleLoader__.load({
 			en: {
 				title: 'Agents',
 				main: 'main',
-				empty: 'No live agent',
+				idle: 'idle',
 				failed: 'Roster unavailable',
 				loading: 'Loading',
 			},
 			id: {
 				title: 'Agen',
 				main: 'utama',
-				empty: 'Tidak ada agen aktif',
+				idle: 'idle',
 				failed: 'Daftar agen tidak tersedia',
 				loading: 'Memuat',
 			},
@@ -91,13 +91,13 @@ window.__ModuleLoader__.load({
 				return () => clearInterval(timer)
 			}, [load])
 
-			const running = state.agents.filter((agent) => agent.running).length
-			const detail = state.status === 'error' ? t('failed') : state.status === 'loading' ? t('loading') : String(running)
+			const active = state.agents.length
+			const detail = state.status === 'error' ? t('failed') : state.status === 'loading' ? t('loading') : active > 0 ? String(active) : t('idle')
 
 			const rows =
 				state.status === 'ready' && state.agents.length > 0
 					? state.agents.map((agent) => h(Row, { key: agent.id, agent, mainLabel: t('main') }))
-					: [h('div', { key: 'empty', className: state.status === 'error' ? 'agr-row agr-error' : 'agr-row agr-muted' }, detail)]
+					: [h('div', { key: 'empty', className: state.status === 'error' ? 'agr-row agr-error' : 'agr-row agr-muted' }, state.status === 'error' ? t('failed') : t('idle'))]
 
 			return h(
 				'div',
@@ -107,13 +107,13 @@ window.__ModuleLoader__.load({
 					'span',
 					{ className: 'agr-pill' },
 					h('span', { className: 'agr-brand' }, t('title')),
-					h(Dot, { running: running > 0 }),
+					h(Dot, { running: active > 0 }),
 					h('span', { className: 'agr-count' }, detail),
 				),
 				h(
 					'div',
 					{ className: 'agr-panel' },
-					h('div', { className: 'agr-head' }, h('span', null, t('title')), h('span', { className: 'agr-muted' }, t('main'))),
+					h('div', { className: 'agr-head' }, h('span', null, t('title')), h('span', { className: 'agr-muted' }, detail)),
 					...rows,
 				),
 			)

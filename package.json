@@ -1,6 +1,6 @@
 {
   "name": "dsh-agent-roster",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "Live agent roster for DSH Web: which sessions/subagents are active and which model each one actually requested with.",

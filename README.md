@@ -1,7 +1,7 @@
 # dsh-agent-roster
 
-A live roster pill for the DSH Web GUI: every resident session and subagent, whether it is
-currently running, and the model it **actually requested with**.
+A live roster pill for the DSH Web GUI: every session and subagent that is running right now,
+and the model it **actually requested with**.
 
 Reads Host state only — no API keys, no external network calls.
 
@@ -11,11 +11,14 @@ Agents ● 2 ────────────────
   ○ main             glm-5.3-flash
 ```
 
-- **Running** (`●`) means the session has an open turn, folded from its `turnBoundary` projection.
+- **Only running agents are listed.** Running is the live agent registry's `idle` ⇄ `running`
+  status (`ctx.agents`), not a turn projection — turn boundaries are Host-only and never appear
+  in a projection snapshot.
 - **Model** comes from the session's `modelSelection` projection, which folds `request/header`
   events. A child that inherits the parent route still shows the route it really used — so this
   is the same truth as the provider log, not a declared intent.
-- Depth `+1`, `+2` marks subagents; `main` is a top-level session.
+- Depth `+1`, `+2` marks subagents; depth 0 is a top-level session, named after its workspace folder
+  (or its subagent label when the session is a child).
 
 ## Install
 
